@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useIds } from "../AddList";
+import Footer from "./Footer";
 
 const CACHE_KEY = "media_details_cache";
 
@@ -282,6 +283,7 @@ function SchedulePage() {
           );
         })}
       </div>
+      <Footer />
     </div>
   );
 }

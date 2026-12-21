@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useIds } from "../AddList";
 import FilterBar from "./filterBar";
+import Footer from "./Footer";
 
 function AnimePage() {
   const [featuredAnime, setFeaturedAnime] = useState(null);
@@ -226,7 +227,10 @@ function AnimePage() {
                 onClick={() => pushItem(featuredAnime.mal_id, "anime")}
                 className="px-5 py-2.5 rounded-lg bg-[#252936] text-gray-200 text-sm border border-[#383e50]"
               >
-                {ids.includes(featuredAnime.mal_id)
+                {ids.some(
+                  (item) =>
+                    item.id === featuredAnime.mal_id && item.type === "anime",
+                )
                   ? "✓ Added to List"
                   : "+ Add to List"}
               </button>
@@ -315,6 +319,7 @@ function AnimePage() {
           <p className="text-gray-400 text-center py-10">No anime found.</p>
         )}
       </section>
+      <Footer />
     </main>
   );
 }

@@ -12,7 +12,6 @@
   }
 
   h1 {
-    color: #ff4d6d;
     margin-bottom: 25px;
   }
 
@@ -26,16 +25,6 @@
     border: none;
     border-radius: 5px;
     outline: none;
-  }
-
-  button {
-    padding: 12px 20px;
-    margin-left: 10px;
-    background: #ff4d6d;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
   }
 }
 
@@ -581,5 +570,697 @@
   .ani-surprise-btn,
   .ani-sfw-wrapper {
     display: none;
+  }
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.weekly-schedule {
+  width: 100%;
+  min-width: 0;
+  padding: 26px;
+
+  box-sizing: border-box;
+
+  background: #151821;
+  border: 1px solid #292d39;
+  border-radius: 16px;
+
+  color: #f4f4f8;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.schedule-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.calendar-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(135deg, #332b59, #24203d);
+  border: 1px solid #41366c;
+  border-radius: 11px;
+
+  color: #b5a5ff;
+  font-size: 18px;
+}
+
+.schedule-heading h3 {
+  margin: 0 0 6px;
+
+  font-size: 17px;
+  font-weight: 600;
+  color: #f5f4fa;
+}
+
+.schedule-heading p {
+  margin: 0;
+
+  color: #9295a3;
+  font-size: 12px;
+}
+
+.schedule-timezone {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #999cac;
+  font-size: 11px;
+}
+
+/* =========================================
+   WEEK DAY SELECTOR
+========================================= */
+
+.schedule-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+
+  padding: 7px;
+
+  background: #10131b;
+  border: 1px solid #292d39;
+  border-radius: 12px;
+}
+
+.day-btn {
+  min-height: 65px;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  color: #a3a5b1;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.day-btn small {
+  color: #858896;
+  font-size: 11px;
+}
+
+.day-btn:hover {
+  background: #252938;
+  color: white;
+}
+
+.day-btn.active {
+  background: linear-gradient(135deg, #7968f1, #6552d9);
+  border-color: #897afa;
+
+  color: white;
+  font-weight: 600;
+
+  box-shadow: 0 5px 18px rgba(112, 97, 233, 0.2);
+}
+
+.day-btn.active small {
+  color: #e5dfff;
+}
+
+/* =========================================
+   DATE HEADING
+========================================= */
+
+.schedule-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin: 27px 0 17px;
+}
+
+.schedule-date > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.date-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #a78bfa;
+  border-radius: 50%;
+
+  box-shadow: 0 0 9px rgba(167, 139, 250, 0.5);
+}
+
+.date-label {
+  color: #c3c4d0;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.schedule-count {
+  color: #9295a3;
+  font-size: 11px;
+}
+
+/* =========================================
+   ANIME CARD GRID
+========================================= */
+
+.schedule-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  width: 100%;
+}
+
+/* =========================================
+   ANIME CARD
+========================================= */
+
+.schedule-card {
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #1b1f2a;
+  border: 1px solid #303443;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.schedule-card:hover {
+  transform: translateY(-5px);
+
+  background: #202431;
+  border-color: #7767e7;
+
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.schedule-card:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   POSTER
+========================================= */
+
+.schedule-card-poster {
+  position: relative;
+
+  width: 100%;
+  height: 190px;
+
+  overflow: hidden;
+
+  background: #272b38;
+}
+
+.schedule-card-poster img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+
+  transition: transform 0.4s ease;
+}
+
+.schedule-card:hover .schedule-card-poster img {
+  transform: scale(1.06);
+}
+
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  color: #777b8a;
+  font-size: 25px;
+}
+
+.poster-overlay {
+  position: absolute;
+  inset: 40% 0 0;
+
+  background: linear-gradient(to bottom, transparent, rgba(10, 12, 18, 0.65));
+
+  pointer-events: none;
+}
+
+/* =========================================
+   TIME BADGE
+========================================= */
+
+.airing-time-badge {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 11px;
+
+  background: rgba(43, 38, 28, 0.95);
+  border: 1px solid rgba(242, 198, 109, 0.2);
+  border-radius: 7px;
+
+  color: #f2c66d;
+
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   CARD INFORMATION
+========================================= */
+
+.schedule-card-info {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 15px;
+}
+
+.schedule-card-info h4 {
+  margin: 0 0 12px;
+
+  color: #f4f4f8;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  min-height: 42px;
+}
+
+/* Broadcast Information */
+
+.schedule-broadcast {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin: 0;
+
+  color: #999cab;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.schedule-broadcast i {
+  margin-top: 2px;
+  color: #a78bfa;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.schedule-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.airing-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #a6a8b5;
+  font-size: 10px;
+}
+
+.airing-status span {
+  width: 6px;
+  height: 6px;
+
+  background: #8bdb9a;
+  border-radius: 50%;
+
+  box-shadow: 0 0 7px rgba(139, 219, 154, 0.4);
+}
+
+.schedule-card-footer > i {
+  color: #777b8a;
+  font-size: 11px;
+
+  transition: color 0.2s ease;
+}
+
+.schedule-card:hover .schedule-card-footer > i {
+  color: #a78bfa;
+}
+
+/* =========================================
+   LOADING / ERROR / EMPTY
+========================================= */
+
+.schedule-message {
+  grid-column: 1 / -1;
+
+  min-height: 160px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #999cab;
+  font-size: 13px;
+  text-align: center;
+}
+
+.schedule-message i {
+  color: #a78bfa;
+}
+
+.schedule-message.error {
+  color: #f08080;
+}
+
+/* =========================================
+   FOOTER BUTTON
+========================================= */
+
+.full-schedule-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 22px;
+  padding: 14px;
+
+  background: #222532;
+  border: 1px solid #303444;
+  border-radius: 9px;
+
+  color: #d5d3ed;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.full-schedule-btn:hover {
+  background: #302c48;
+  border-color: #7565e9;
+  color: white;
+}
+
+.full-schedule-btn i {
+  transition: transform 0.2s ease;
+}
+
+.full-schedule-btn:hover i {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .schedule-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .schedule-card-poster {
+    height: 180px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+  .weekly-schedule {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .schedule-header {
+    margin-bottom: 19px;
+  }
+
+  .calendar-icon {
+    width: 37px;
+    height: 37px;
+    font-size: 15px;
+  }
+
+  .schedule-heading h3 {
+    font-size: 14px;
+  }
+
+  .schedule-heading p {
+    font-size: 10px;
+  }
+
+  .schedule-days {
+    display: flex;
+    overflow-x: auto;
+
+    gap: 5px;
+
+    scrollbar-width: none;
+  }
+
+  .schedule-days::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day-btn {
+    flex: 1 0 45px;
+    min-height: 56px;
+  }
+
+  .schedule-date {
+    margin: 21px 0 14px;
+  }
+
+  .schedule-card-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Horizontal cards on mobile */
+
+  .schedule-card {
+    flex-direction: row;
+    min-height: 125px;
+  }
+
+  .schedule-card-poster {
+    width: 105px;
+    height: auto;
+    min-height: 125px;
+    flex-shrink: 0;
+  }
+
+  .schedule-card-poster img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .airing-time-badge {
+    right: 5px;
+    bottom: 6px;
+
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+
+  .airing-time-badge i {
+    display: none;
+  }
+
+  .schedule-card-info {
+    padding: 12px;
+  }
+
+  .schedule-card-info h4 {
+    font-size: 12px;
+    min-height: auto;
+    margin-bottom: 8px;
+  }
+
+  .schedule-broadcast {
+    font-size: 10px;
+  }
+
+  .schedule-card-footer {
+    padding-top: 10px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .weekly-schedule {
+    padding: 11px;
+  }
+
+  .schedule-card-poster {
+    width: 85px;
+  }
+
+  .schedule-card-info {
+    padding: 10px;
+  }
+
+  .schedule-card-info h4 {
+    font-size: 11px;
+  }
+
+  .schedule-broadcast {
+    font-size: 9px;
+  }
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 9px;
+
+  color: #a99aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #826cf4;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  color: #f5f5fa;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.section-heading p {
+  margin: 9px 0 15px;
+
+  color: #9295a3;
+  font-size: 12px;
+}
+
+.heading-line {
+  width: 100%;
+  height: 1px;
+  background: #292d39;
+  position: relative;
+}
+
+.heading-line::before {
+  content: "";
+  position: absolute;
+
+  width: 75px;
+  height: 2px;
+
+  top: -1px;
+  left: 0;
+
+  background: #826cf4;
+  border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+  .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .section-heading p {
+    font-size: 11px;
   }
 }

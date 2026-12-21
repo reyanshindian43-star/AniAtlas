@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import FilterBar from "./filterBar";
 import { useIds } from "../AddList";
+import Footer from "./Footer";
 
 function MangaPage() {
   const [manga, setManga] = useState([]);
@@ -215,6 +216,7 @@ function MangaPage() {
           </div>
         ))}
       </div>
+      <Footer />
     </div>
   );
 }

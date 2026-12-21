@@ -166,7 +166,9 @@ export default function Navbar({ onSearch, onSurpriseSelect }) {
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
               </svg>
             </div>
-            <span className="ani-logo-text">AniAtlas</span>
+            <span className="ani-logo-text">
+              Ani<span className="text-indigo-500">Atlas</span>
+            </span>
           </a>
 
           {/* Center: Navigation Links */}
